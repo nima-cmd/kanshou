@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Media } from "@/lib/anilist";
 import { useKanshou, type Entry } from "@/lib/store";
@@ -40,6 +41,12 @@ function SignedInSlate() {
         </div>
         <div className="ml-auto flex items-center gap-2">
           <SyncDot />
+          <Link
+            href="/discover"
+            className="flex h-12 items-center whitespace-nowrap rounded-full bg-white/5 px-5 text-paper ring-1 ring-white/10 active:bg-white/15"
+          >
+            Discover
+          </Link>
           <button
             onClick={() => setSearch({ slot: null })}
             className="h-12 whitespace-nowrap rounded-full bg-shu px-5 font-semibold text-ink active:scale-95"

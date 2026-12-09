@@ -21,7 +21,7 @@ export type Media = {
   nextEpisode: number | null;
 };
 
-type RawMedia = {
+export type RawMedia = {
   id: number;
   title: { romaji: string | null; english: string | null; native: string | null };
   coverImage: { extraLarge: string | null; large: string | null; color: string | null };
@@ -56,7 +56,7 @@ query ($search: String) {
   }
 }`;
 
-function toMedia(m: RawMedia): Media {
+export function toMedia(m: RawMedia): Media {
   return {
     id: m.id,
     title: m.title.english ?? m.title.romaji ?? m.title.native ?? "Untitled",
@@ -73,6 +73,12 @@ function toMedia(m: RawMedia): Media {
     studio: m.studios?.nodes[0]?.name ?? null,
     nextEpisode: m.nextAiringEpisode?.episode ?? null,
   };
+}
+
+/** Just the fields the slate stores and syncs; drops anything extra a richer query added. */
+export function pickMedia(m: Media): Media {
+  const { id, title, titleNative, cover, banner, color, episodes, duration, format, status, seasonYear, genres, studio, nextEpisode } = m;
+  return { id, title, titleNative, cover, banner, color, episodes, duration, format, status, seasonYear, genres, studio, nextEpisode };
 }
 
 export class RateLimitError extends Error {}

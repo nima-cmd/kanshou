@@ -24,6 +24,15 @@ Small vertical slices. Each phase ends with something we use for real.
 - [x] Live on the iPad (2026-10-22). Note the Worker secrets were missed at first deploy and set afterwards.
 - [x] Episode picker: tap the episode number to set the last episode finished (for shows started elsewhere or missed taps)
 
+## Discover (2026-12-09): browse and search the whole catalog
+Client-side only (AniList, no D1 schema), so it moves to Work-Hub unchanged.
+- [x] `/discover` page, linked from the slate header
+- [x] Plain-English search: "all yuri anime on crunchyroll", "comfy slice of life from 2015 to 2020", "90s mecha movies", "fall 2024 airing romcom". Words become removable filter chips; leftovers search titles. Each search refines the current one.
+- [x] Filters: streaming service (ours highlighted), genres, any AniList tag with a strength setting (60%+ by default), format, status, years/season, minimum score, sort
+- [x] Poster grid with score, year, format and service badges; "Show more" paging; search kept for the browser session
+- [x] MyAnimeList-style detail page: banner, score/rank/popularity, info sidebar, synopsis, tag strengths (spoilers hidden), where to watch (ours first), related shows, recommendations, "+ Add to slate" (with swap when full)
+- [ ] Streaming data is AniList's and not checked for the US; Paramount+ and Peacock aren't tracked. TMDB (Phase 5) will fix both.
+
 ## Phase 3: The log
 - [ ] Completed shows: half-star rating and short review **per person**, finish date, rewatch flag
 - [ ] Import Crunchyroll history: paste or upload a saved copy of the history page, match titles to AniList, review before saving (no scraping)
