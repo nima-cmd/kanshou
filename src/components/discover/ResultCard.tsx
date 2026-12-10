@@ -7,7 +7,7 @@ export function ResultCard({ media, status, onOpen }: { media: DiscoverMedia; st
   const meta = [
     media.seasonYear,
     media.format ? FORMATS[media.format] ?? media.format : null,
-    media.episodes ? `${media.episodes} eps` : media.status === "RELEASING" ? "Airing" : null,
+    media.episodes ? (media.episodes === 1 ? (media.format === "MOVIE" ? null : "1 ep") : `${media.episodes} eps`) : media.status === "RELEASING" ? "Airing" : null,
   ]
     .filter(Boolean)
     .join(" · ");
