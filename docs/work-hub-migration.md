@@ -3,7 +3,7 @@
 Written 2026-11-24 on the home PC, for whoever builds this — home Claude, work Claude, or Nima.
 The counterpart briefing is `HOME-CLAUDE.md` in `nima-cmd/nima-cmd-work`.
 
-Status: **spec only. Nothing has been built.** Kanshou is live and in use at
+Status: **open questions answered 2026-12-09 (§8a); building starts with the slate.** Kanshou is live and in use at
 <https://kanshou.anime-tracker.workers.dev> throughout.
 
 ---
@@ -237,6 +237,24 @@ run `npm run migrate` without Nima saying exactly "Merge it" / "Merge and migrat
    does the move cover the diary only for now?
 
 ---
+
+## 8a. Answers (Nima, 2026-12-09)
+
+1. **Anime block shows the whole slate.** All of today's rotation with +1 on each; any +1 that
+   evening counts as the anime block done (§4).
+2. **Passphrase goes.** Work-Hub's `SITE_PASSWORD` covers it.
+3. **Person 2 is Nima's partner, not in Work-Hub.** Add a home-only person key for ratings, with
+   no work access.
+4. **Offline is required.** Home already ships `sw.js` and `home.webmanifest`; the anime area keeps
+   a small local queue so +1 taps made offline sync later.
+5. **Everything comes along** — slate, Discover, the log, watchlist, where-to-watch, advisor, recs
+   and manga — built in slices, slate first.
+6. **Start fresh.** Little is saved in D1, so no import: §5 step 1 builds against an empty
+   database. The JSON backup can still be imported later if wanted.
+
+Work-Hub's client is Vite + React (JSX) and its server Express + `pg`, so Kanshou's components are
+ported, not run: the `src/lib/discover.ts`, `parseQuery.ts` and `services.ts` logic carries over
+almost line for line; the Next.js pages, D1 routes and sync layer do not.
 
 ## 9. Summary for the work Mac
 
