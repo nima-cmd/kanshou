@@ -3,7 +3,9 @@
 Written 2026-11-24 on the home PC, for whoever builds this — home Claude, work Claude, or Nima.
 The counterpart briefing is `HOME-CLAUDE.md` in `nima-cmd/nima-cmd-work`.
 
-Status: **open questions answered 2026-12-09 (§8a); building starts with the slate.** Kanshou is live and in use at
+Status (corrected 2026-12-10): **the slate is already built in Work-Hub** — done from the home PC
+2026-11-26/27, PRs nima-cmd/Work-Hub#834, #836, #838. This repo was never told, so this file said
+"nothing built" until today. See §8b. Kanshou is live and in use at
 <https://kanshou.anime-tracker.workers.dev> throughout.
 
 ---
@@ -243,8 +245,9 @@ run `npm run migrate` without Nima saying exactly "Merge it" / "Merge and migrat
 1. **Anime block shows the whole slate.** All of today's rotation with +1 on each; any +1 that
    evening counts as the anime block done (§4).
 2. **Passphrase goes.** Work-Hub's `SITE_PASSWORD` covers it.
-3. **Person 2 is Nima's partner, not in Work-Hub.** Add a home-only person key for ratings, with
-   no work access.
+3. ~~Person 2 is Nima's partner~~ — **superseded.** Work-Hub#836 (2026-11-27) recorded "just
+   mine": one rating, Nima's, with the `person` column kept so a second rater can return in a line.
+   The 2026-12-09 answer conflicts with that; ask Nima before changing it.
 4. **Offline is required.** Home already ships `sw.js` and `home.webmanifest`; the anime area keeps
    a small local queue so +1 taps made offline sync later.
 5. **Everything comes along** — slate, Discover, the log, watchlist, where-to-watch, advisor, recs
@@ -255,6 +258,18 @@ run `npm run migrate` without Nima saying exactly "Merge it" / "Merge and migrat
 Work-Hub's client is Vite + React (JSX) and its server Express + `pg`, so Kanshou's components are
 ported, not run: the `src/lib/discover.ts`, `parseQuery.ts` and `services.ts` logic carries over
 almost line for line; the Next.js pages, D1 routes and sync layer do not.
+
+## 8b. What already exists in Work-Hub (read 2026-12-10)
+
+- Tables `anime_media`, `anime_entry`, `anime_rotation_slot`, `anime_rating`, `anime_episode_log`
+  in `db/schema.sql` (§3's shape).
+- `src/model/homeAnime.js` (pure logic, 13 tests in `test/homeAnime.test.js`), routes under
+  `/api/home/anime` in `server/routes/home.js` (`remember`, `slot`, `:id/watch`, `:id/rate`), and
+  `client/src/views/HomeAnime.jsx`: the rotation, +1, episode titles, a plain AniList title search,
+  and the rating box.
+- **Not there yet:** Discover (plain-English search, filters, detail pages — built here 2026-12-09
+  in `src/lib/discover.ts`, `parseQuery.ts`, `services.ts`, `src/components/discover/`), and
+  offline +1 (Work-Hub's `sw.js` caches the app shell but never `/api`, so a tap without wifi fails).
 
 ## 9. Summary for the work Mac
 
