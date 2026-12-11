@@ -77,8 +77,8 @@ Cloudflare Worker at https://kanshou.anime-tracker.workers.dev and stays usable 
 Kanshou now lives in Work-Hub: https://work-hub-e7lck.ondigitalocean.app/home/kanshou (Home → Kanshou, also its own
 page), with Discover, offline +1 and the US where-to-watch check (Work-Hub PRs #928, #929, #931, #933, merged 2026-12-11).
 - **New Kanshou work goes into Work-Hub's Home**, not into this repo.
-- The old Worker gets replaced by `retire/` (a 301 to the new page): `pnpm exec wrangler deploy -c retire/wrangler.jsonc`,
-  signed in to the PERSONAL Cloudflare account. The D1 database is left in place; delete it only on Nima's word.
+- The old Worker WAS replaced by `retire/` on 2026-12-11 (a 301 to the new page; redeploy: `pnpm exec wrangler deploy -c retire/wrangler.jsonc`,
+  signed in to the PERSONAL Cloudflare account). The D1 database is left in place; delete it only on Nima's word.
 - Nima: just one person's ratings ("keep this app just for me"). No partner profile.
 - Structure: Work-Hub → Weaver · Home-Hub → Syllabus, Kanshou, Game Tracker, 3D Print. Each is its own page, also
   reachable from Home.
