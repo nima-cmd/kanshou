@@ -1,0 +1,10 @@
+// The retirement Worker: same name as the old app ("kanshou"), so deploying this REPLACES it at
+// kanshou.anime-tracker.workers.dev. Deploy from this folder with:  pnpm exec wrangler deploy -c retire/wrangler.jsonc
+// ⚠️ Logged in to the PERSONAL Cloudflare account (the one that owns kanshou), not the work one.
+// The D1 database is left alone; deleting it is a separate, deliberate step.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "kanshou",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01"
+}

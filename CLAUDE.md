@@ -72,3 +72,13 @@ Cloudflare Worker at https://kanshou.anime-tracker.workers.dev and stays usable 
 - Kanshou sits **outside the syllabus rotation** (his call, 2026-11-24). Don't run the syllabus
   rotation check in this repo; it neither takes the non-Spine slot nor needs a declared
   deliverable. The teaching rules still apply: narrate each change before making it.
+
+## 🪦 Retired (decided 2026-12-11)
+Kanshou now lives in Work-Hub: https://work-hub-e7lck.ondigitalocean.app/home/kanshou (Home → Kanshou, also its own
+page), with Discover, offline +1 and the US where-to-watch check (Work-Hub PRs #928, #929, #931, #933, merged 2026-12-11).
+- **New Kanshou work goes into Work-Hub's Home**, not into this repo.
+- The old Worker gets replaced by `retire/` (a 301 to the new page): `pnpm exec wrangler deploy -c retire/wrangler.jsonc`,
+  signed in to the PERSONAL Cloudflare account. The D1 database is left in place; delete it only on Nima's word.
+- Nima: just one person's ratings ("keep this app just for me"). No partner profile.
+- Structure: Work-Hub → Weaver · Home-Hub → Syllabus, Kanshou, Game Tracker, 3D Print. Each is its own page, also
+  reachable from Home.
